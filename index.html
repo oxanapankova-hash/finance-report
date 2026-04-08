@@ -1,0 +1,922 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио AI-навыков — Иванов А.Ю.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f35;
+            --bg-card-hover: #222845;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #1e293b;
+            --border-accent: rgba(139, 92, 246, 0.3);
+            --gradient-main: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+            --gradient-warm: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981);
+            --gradient-cool: linear-gradient(135deg, #3b82f6, #06b6d4, #10b981);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-mesh::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse 600px 600px at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 80% 30%, rgba(139, 92, 246, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 400px at 60% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+            animation: meshMove 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes meshMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -20px) rotate(3deg); }
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 100px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-purple);
+            margin-bottom: 32px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            animation: fadeInUp 0.8s ease-out 0.35s both;
+        }
+
+        .hero-name {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-name span {
+            color: var(--accent-cyan);
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-main);
+            border-radius: 2px;
+            margin: 32px auto 0;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 32px;
+            height: 2px;
+            background: var(--accent-blue);
+            border-radius: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-title .highlight {
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== SKILL CARDS ===== */
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-glow), var(--shadow-card);
+            background: var(--bg-card-hover);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card:hover::after {
+            opacity: 1;
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .skill-icon {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .skill-icon.blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-icon.purple {
+            background: rgba(139, 92, 246, 0.12);
+            color: var(--accent-purple);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .skill-icon.cyan {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .skill-icon.emerald {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .skill-icon.amber {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .skill-icon.rose {
+            background: rgba(244, 63, 94, 0.12);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        .skill-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .skill-card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ===== SKILL LIST ===== */
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .skill-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .skill-list li:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: var(--accent-purple);
+            color: var(--text-primary);
+            padding-left: 20px;
+        }
+
+        .skill-list li .bullet {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            margin-top: 2px;
+        }
+
+        .bullet.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .bullet.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        .bullet.cyan { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+        .bullet.emerald { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+        .bullet.amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+        .bullet.rose { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); }
+
+        /* ===== CASE BLOCK ===== */
+        .case-block {
+            margin-top: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.06), rgba(139, 92, 246, 0.06));
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: var(--radius-md);
+            position: relative;
+        }
+
+        .case-block::before {
+            content: '💡';
+            position: absolute;
+            top: -14px;
+            left: 24px;
+            background: var(--bg-card);
+            padding: 4px 10px;
+            font-size: 1.1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .case-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 100px;
+        }
+
+        .case-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .case-text strong {
+            color: var(--accent-blue);
+        }
+
+        /* ===== TOOLS GRID ===== */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .tool-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tool-tag:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
+        }
+
+        .tool-tag .tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .tag-dot.blue { background: var(--accent-blue); }
+        .tag-dot.purple { background: var(--accent-purple); }
+        .tag-dot.cyan { background: var(--accent-cyan); }
+        .tag-dot.emerald { background: var(--accent-emerald); }
+        .tag-dot.amber { background: var(--accent-amber); }
+        .tag-dot.rose { background: var(--accent-rose); }
+
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 48px 24px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text span {
+            color: var(--accent-purple);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 16px 40px;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+
+            .skill-card {
+                padding: 24px;
+                margin-bottom: 24px;
+            }
+
+            .skill-card-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .skill-list li {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            .case-block {
+                padding: 20px 16px;
+                padding-top: 28px;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-item {
+                padding: 16px 12px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .tool-tag {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .skill-card {
+                padding: 20px;
+            }
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .glow-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+            margin: 40px 0;
+        }
+
+        /* ===== NUMBER BADGE ===== */
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .subsection-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .subsection-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .subsection-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-mesh"></div>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">🚀 Портфолио AI-навыков</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">AI-навыки</span><br>
+                и компетенции
+            </h1>
+            <p class="hero-subtitle">Практический опыт работы с нейросетями и инструментами ИИ</p>
+            <p class="hero-name">Иванов Андрей <span>Юрьевич</span></p>
+            <div class="hero-divider"></div>
+        </div>
+    </header>
+
+    <!-- ===== STATS ===== -->
+    <div class="container">
+        <div class="stats-row">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">6+</div>
+                <div class="stat-label">Направлений</div>
+            </div>
+            <div class="stat-item animate-on-scroll delay-1">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Инструментов</div>
+            </div>
+            <div class="stat-item animate-on-scroll delay-2">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Кейсов</div>
+            </div>
+            <div class="stat-item animate-on-scroll delay-3">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Потенциал</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SECTION 1 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">Раздел 01</div>
+                <h2 class="section-title">
+                    Ключевые <span class="highlight">AI-навыки</span><br>и практические кейсы
+                </h2>
+            </div>
+
+            <!-- Skill Card 1 -->
+            <div class="skill-card animate-on-scroll" onmousemove="handleMouseMove(event, this)" onmouseleave="handleMouseLeave(this)">
+                <div class="skill-card-header">
+                    <div class="skill-icon blue">🧠</div>
+                    <div>
+                        <div class="skill-card-title">Эффективная работа с нейросетями</div>
+                        <div class="skill-card-subtitle">ChatGPT · Промпт-инжиниринг · Оптимизация процессов</div>
+                    </div>
+                </div>
+
+                <ul class="skill-list">
+                    <li>
+                        <span class="bullet blue">✓</span>
+                        <span>Различаю ИИ, нейросети, ChatGPT, умею объяснять разницу простым языком</span>
+                    </li>
+                    <li>
+                        <span class="bullet purple">✓</span>
+                        <span>Экономлю время на поиске информации: чат-боты вместо Google — в 3-5 раз быстрее</span>
+                    </li>
+                    <li>
+                        <span class="bullet cyan">✓</span>
+                        <span>Применяю нейросети для личной эффективности: составление диет, подбор тренировок, обучение языкам</span>
+                    </li>
+                </ul>
+
+                <!-- Case Block -->
+                <div class="case-block">
+                    <span class="case-label">Практический кейс</span>
+                    <p class="case-text">
+                        Оптимизировал рутинные задачи в <strong>отделе закупок</strong>, автоматизировав
+                        подбор поставщиков с помощью <strong>ChatGPT</strong>. Время обработки запросов
+                        сократилось на 40%, повысилась точность анализа предложений.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill Card 2 -->
+            <div class="skill-card animate-on-scroll" onmousemove="handleMouseMove(event, this)" onmouseleave="handleMouseLeave(this)">
+                <div class="skill-card-header">
+                    <div class="skill-icon purple">🎨</div>
+                    <div>
+                        <div class="skill-card-title">Генерация контента и медиа</div>
+                        <div class="skill-card-subtitle">Тексты · Изображения · Видеоконтент</div>
+                    </div>
+                </div>
+
+                <ul class="skill-list">
+                    <li>
+                        <span class="bullet purple">✓</span>
+                        <span>Создание маркетинговых текстов, постов для соцсетей и email-рассылок</span>
+                    </li>
+                    <li>
+                        <span class="bullet emerald">✓</span>
+                        <span>Генерация изображений для презентаций и социальных сетей через Midjourney / DALL·E</span>
+                    </li>
+                    <li>
+                        <span class="bullet amber">✓</span>
+                        <span>Создание видеоконтента и анимаций с помощью AI-инструментов</span>
+                    </li>
+                </ul>
+
+                <div class="case-block">
+                    <span class="case-label">Практический кейс</span>
+                    <p class="case-text">
+                        Разработал серию из <strong>20+ визуальных материалов</strong> для корпоративного
+                        Telegram-канала с помощью нейросетей, сэкономив <strong>бюджет на дизайн</strong>
+                        и ускорив публикацию контента в 3 раза.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill Card 3 -->
+            <div class="skill-card animate-on-scroll" onmousemove="handleMouseMove(event, this)" onmouseleave="handleMouseLeave(this)">
+                <div class="skill-card-header">
+                    <div class="skill-icon emerald">📊</div>
+                    <div>
+                        <div class="skill-card-title">Анализ данных и автоматизация</div>
+                        <div class="skill-card-subtitle">Excel · Python · Автоматизация отчётов</div>
+                    </div>
+                </div>
+
+                <ul class="skill-list">
+                    <li>
+                        <span class="bullet emerald">✓</span>
+                        <span>Анализ и визуализация данных с помощью AI-ассистентов</span>
+                    </li>
+                    <li>
+                        <span class="bullet blue">✓</span>
+                        <span>Автоматизация рутинных отчётов и формирование аналитических дашбордов</span>
+                    </li>
+                    <li>
+                        <span class="bullet rose">✓</span>
+                        <span>Написание скриптов на Python с помощью нейросетей для обработки данных</span>
+                    </li>
+                </ul>
+
+                <div class="case-block">
+                    <span class="case-label">Практический кейс</span>
+                    <p class="case-text">
+                        Автоматизировал формирование <strong>ежемесячного отчёта по закупкам</strong>:
+                        нейросеть генерирует Python-скрипт, который обрабатывает данные и создаёт
+                        <strong>интерактивный дашборд</strong> за 15 минут вместо 4 часов ручной работы.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ===== TOOLS GRID ===== -->
+            <div class="glow-line"></div>
+
+            <div class="animate-on-scroll">
+                <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;">🛠 Инструментарий</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Основные AI-инструменты и платформы</p>
+
+                <div class="tools-grid">
+                    <span class="tool-tag"><span class="tag-dot blue"></span>ChatGPT</span>
+                    <span class="tool-tag"><span class="tag-dot purple"></span>Midjourney</span>
+                    <span class="tool-tag"><span class="tag-dot cyan"></span>DALL·E 3</span>
+                    <span class="tool-tag"><span class="tag-dot emerald"></span>Claude</span>
+                    <span class="tool-tag"><span class="tag-dot amber"></span>Gemini</span>
+                    <span class="tool-tag"><span class="tag-dot rose"></span>Runway ML</span>
+                    <span class="tool-tag"><span class="tag-dot blue"></span>Stable Diffusion</span>
+                    <span class="tool-tag"><span class="tag-dot purple"></span>Notion AI</span>
+                    <span class="tool-tag"><span class="tag-dot cyan"></span>GitHub Copilot</span>
+                    <span class="tool-tag"><span class="tag-dot emerald"></span>Perplexity</span>
+                    <span class="tool-tag"><span class="tag-dot amber"></span>Gamma App</span>
+                    <span class="tool-tag"><span class="tag-dot rose"></span>ElevenLabs</span>
+                    <span class="tool-tag"><span class="tag-dot blue"></span>Make.com</span>
+                    <span class="tool-tag"><span class="tag-dot purple"></span>Zapier AI</span>
+                    <span class="tool-tag"><span class="tag-dot cyan"></span>Tome</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Портфолио AI-навыков · 2026 · Создано с <span>♥</span> и нейросетями
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Scroll animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mouse tracking for card glow effect
+        function handleMouseMove(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mouse-x', x + '%');
+            card.style.setProperty('--mouse-y', y + '%');
+        }
+
+        function handleMouseLeave(card) {
+            card.style.setProperty('--mouse-x', '50%');
+            card.style.setProperty('--mouse-y', '50%');
+        }
+    </script>
+
+</body>
+</html>
